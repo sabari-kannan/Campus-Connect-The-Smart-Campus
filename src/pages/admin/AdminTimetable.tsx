@@ -36,6 +36,7 @@ export default function AdminTimetable() {
       const allTimetable = storageService.getTimetablesByCollege(user.collegeId);
       setTimetable(allTimetable);
       const allCourses = storageService.getCoursesByCollege(user.collegeId);
+      console.log('📚 Loaded courses for timetable:', allCourses.length, allCourses);
       setCourses(allCourses);
       if (allCourses.length > 0 && !selectedCourse) {
         setSelectedCourse(allCourses[0].id);

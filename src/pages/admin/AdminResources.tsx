@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { storageService } from '@/services/storage';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,13 +9,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { Upload, FileText, Trash2, Download } from 'lucide-react';
-import type { Resource } from '@/types';
+import type { Resource, Course } from '@/types';
 
 export default function AdminResources() {
   const { user } = useAuth();
-  const [resources, setResources] = useState<Resource[]>(
-    user ? storageService.getResourcesByCollege(user.collegeId) : []
-  );
+  const [resources, setResources] = useState<Resource[]>([]);
+  const [courses, setCourses] = useState<Course[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -24,9 +23,23 @@ export default function AdminResources() {
   const [category, setCategory] = useState<'material' | 'question-paper'>('material');
   const [file, setFile] = useState<File | null>(null);
 
-  if (!user) return null;
+  useEffect(() => {
+    if (user?.collegeId) {
+      loadData();
+    }
+  }, [user]);
 
-  const courses = storageService.getCoursesByCollege(user.collegeId);
+  const loadData = () => {
+    if (user?.collegeId) {
+      const allResources = storageService.getResourcesByCollege(user.collegeId);
+      setResources(allResources);
+      const allCourses = storageService.getCoursesByCollege(user.collegeId);
+      console.log('📚 Loaded courses:', allCourses.length, allCourses);
+      setCourses(allCourses);
+    }
+  };
+
+  if (!user) return null;
 
   const handleUpload = async () => {
     if (!title || !description || !courseId || !year || !file) {
@@ -52,7 +65,6 @@ export default function AdminResources() {
       };
 
       storageService.addResource(resource);
-      setResources(storageService.getResourcesByCollege(user.collegeId));
       toast.success('Resource uploaded successfully!');
       
       setTitle('');
@@ -61,6 +73,7 @@ export default function AdminResources() {
       setYear('');
       setFile(null);
       setIsDialogOpen(false);
+      loadData();
     };
     reader.readAsDataURL(file);
   };
@@ -68,8 +81,8 @@ export default function AdminResources() {
   const handleDelete = (id: string) => {
     if (confirm('Are you sure you want to delete this resource?')) {
       storageService.deleteResource(id);
-      setResources(storageService.getResourcesByCollege(user.collegeId));
       toast.success('Resource deleted successfully!');
+      loadData();
     }
   };
 
