@@ -6,6 +6,9 @@ import Dashboard from './pages/Dashboard';
 import AITools from './pages/AITools';
 import ComingSoon from './pages/ComingSoon';
 import DemoSetup from './pages/DemoSetup';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminResources from './pages/admin/AdminResources';
 import ProtectedRoute from './components/ProtectedRoute';
 
 interface RouteConfig {
@@ -121,6 +124,22 @@ const routes: RouteConfig[] = [
     visible: false,
   },
   {
+    name: 'Admin Login',
+    path: '/admin/login',
+    element: <AdminLogin />,
+    visible: false,
+  },
+  {
+    name: 'Admin Dashboard',
+    path: '/admin/dashboard',
+    element: (
+      <ProtectedRoute requireAdmin>
+        <AdminDashboard />
+      </ProtectedRoute>
+    ),
+    visible: false,
+  },
+  {
     name: 'Admin Announcements',
     path: '/admin/announcements',
     element: (
@@ -135,7 +154,7 @@ const routes: RouteConfig[] = [
     path: '/admin/resources',
     element: (
       <ProtectedRoute requireAdmin>
-        <ComingSoon title="Manage Resources" description="Upload and organize course materials" />
+        <AdminResources />
       </ProtectedRoute>
     ),
     visible: false,

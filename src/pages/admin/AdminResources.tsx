@@ -18,9 +18,10 @@ export default function AdminResources() {
   );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [title, setTitle] = useState('');
-  const [course, setCourse] = useState('');
+  const [description, setDescription] = useState('');
+  const [courseId, setCourseId] = useState('');
   const [year, setYear] = useState('');
-  const [type, setType] = useState<'material' | 'paper'>('material');
+  const [category, setCategory] = useState<'material' | 'question-paper'>('material');
   const [file, setFile] = useState<File | null>(null);
 
   if (!user) return null;
@@ -28,7 +29,7 @@ export default function AdminResources() {
   const courses = storageService.getCoursesByCollege(user.collegeId);
 
   const handleUpload = async () => {
-    if (!title || !course || !year || !file) {
+    if (!title || !description || !courseId || !year || !file) {
       toast.error('Please fill all fields and select a file');
       return;
     }
@@ -38,9 +39,10 @@ export default function AdminResources() {
       const resource: Resource = {
         id: `resource-${Date.now()}`,
         title,
-        course,
+        description,
+        courseId,
         year,
-        type,
+        category,
         fileUrl: reader.result as string,
         fileName: file.name,
         fileSize: file.size,
@@ -54,7 +56,8 @@ export default function AdminResources() {
       toast.success('Resource uploaded successfully!');
       
       setTitle('');
-      setCourse('');
+      setDescription('');
+      setCourseId('');
       setYear('');
       setFile(null);
       setIsDialogOpen(false);
@@ -100,14 +103,23 @@ export default function AdminResources() {
                 />
               </div>
               <div className="space-y-2">
+                <Label htmlFor="description">Description</Label>
+                <Input
+                  id="description"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Brief description"
+                />
+              </div>
+              <div className="space-y-2">
                 <Label htmlFor="course">Course</Label>
-                <Select value={course} onValueChange={setCourse}>
+                <Select value={courseId} onValueChange={setCourseId}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select course" />
                   </SelectTrigger>
                   <SelectContent>
                     {courses.map((c) => (
-                      <SelectItem key={c.id} value={c.name}>
+                      <SelectItem key={c.id} value={c.id}>
                         {c.name}
                       </SelectItem>
                     ))}
@@ -129,14 +141,14 @@ export default function AdminResources() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="type">Type</Label>
-                <Select value={type} onValueChange={(v) => setType(v as 'material' | 'paper')}>
+                <Label htmlFor="category">Category</Label>
+                <Select value={category} onValueChange={(v) => setCategory(v as 'material' | 'question-paper')}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="material">Course Material</SelectItem>
-                    <SelectItem value="paper">Past Paper</SelectItem>
+                    <SelectItem value="question-paper">Question Paper</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -166,14 +178,16 @@ export default function AdminResources() {
             </CardContent>
           </Card>
         ) : (
-          resources.map((resource) => (
+          resources.map((resource) => {
+            const course = courses.find((c) => c.id === resource.courseId);
+            return (
             <Card key={resource.id}>
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div>
                     <CardTitle>{resource.title}</CardTitle>
                     <CardDescription>
-                      {resource.course} - Year {resource.year} - {resource.type === 'material' ? 'Course Material' : 'Past Paper'}
+                      {course?.name || 'Unknown Course'} - Year {resource.year} - {resource.category === 'material' ? 'Course Material' : 'Question Paper'}
                     </CardDescription>
                   </div>
                   <div className="flex gap-2">
@@ -209,7 +223,8 @@ export default function AdminResources() {
                 </div>
               </CardContent>
             </Card>
-          ))
+            );
+          })
         )}
       </div>
     </div>
