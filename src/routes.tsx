@@ -9,6 +9,7 @@ import DemoSetup from './pages/DemoSetup';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminResources from './pages/admin/AdminResources';
+import DatabaseViewer from './pages/admin/DatabaseViewer';
 import ProtectedRoute from './components/ProtectedRoute';
 
 interface RouteConfig {
@@ -135,6 +136,16 @@ const routes: RouteConfig[] = [
     element: (
       <ProtectedRoute requireAdmin>
         <AdminDashboard />
+      </ProtectedRoute>
+    ),
+    visible: false,
+  },
+  {
+    name: 'Database Viewer',
+    path: '/admin/database',
+    element: (
+      <ProtectedRoute requireAdmin>
+        <DatabaseViewer />
       </ProtectedRoute>
     ),
     visible: false,

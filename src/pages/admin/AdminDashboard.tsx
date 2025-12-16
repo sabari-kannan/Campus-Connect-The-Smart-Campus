@@ -11,7 +11,8 @@ import {
   FileText, 
   Upload,
   Eye,
-  Settings
+  Settings,
+  Database
 } from 'lucide-react';
 
 export default function AdminDashboard() {
@@ -79,6 +80,13 @@ export default function AdminDashboard() {
       icon: Settings,
       action: () => navigate('/admin/courses'),
       color: 'bg-indigo-500',
+    },
+    {
+      title: 'Database Viewer',
+      description: 'View and export all data',
+      icon: Database,
+      action: () => navigate('/admin/database'),
+      color: 'bg-slate-500',
     },
   ];
 
