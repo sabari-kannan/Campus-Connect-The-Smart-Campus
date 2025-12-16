@@ -87,7 +87,13 @@ export default function Login() {
                 Setup College
               </Link>
             </p>
-            <div className="pt-4 border-t">
+            <div className="pt-4 border-t space-y-2">
+              <p className="text-muted-foreground">
+                Administrator?{' '}
+                <Link to="/admin/login" className="text-destructive hover:underline font-medium">
+                  Admin Login
+                </Link>
+              </p>
               <p className="text-muted-foreground">
                 Want to try demo?{' '}
                 <Link to="/demo-setup" className="text-primary hover:underline font-medium">
