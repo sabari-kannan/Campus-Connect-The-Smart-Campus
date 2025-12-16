@@ -5,6 +5,7 @@ import CollegeSetup from './pages/CollegeSetup';
 import Dashboard from './pages/Dashboard';
 import AITools from './pages/AITools';
 import ComingSoon from './pages/ComingSoon';
+import DemoSetup from './pages/DemoSetup';
 import ProtectedRoute from './components/ProtectedRoute';
 
 interface RouteConfig {
@@ -15,6 +16,12 @@ interface RouteConfig {
 }
 
 const routes: RouteConfig[] = [
+  {
+    name: 'Demo Setup',
+    path: '/demo-setup',
+    element: <DemoSetup />,
+    visible: false,
+  },
   {
     name: 'Login',
     path: '/login',

@@ -87,6 +87,14 @@ export default function Login() {
                 Setup College
               </Link>
             </p>
+            <div className="pt-4 border-t">
+              <p className="text-muted-foreground">
+                Want to try demo?{' '}
+                <Link to="/demo-setup" className="text-primary hover:underline font-medium">
+                  Initialize Demo Data
+                </Link>
+              </p>
+            </div>
           </div>
         </CardContent>
       </Card>
