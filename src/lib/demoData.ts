@@ -30,7 +30,7 @@ export function initializeDemoData() {
   };
   storageService.addUser(admin);
 
-  // Create sample courses
+  // Create sample courses - Common Bachelor Degrees
   const courses: Course[] = [
     {
       id: 'course-1',
@@ -57,6 +57,118 @@ export function initializeDemoData() {
       id: 'course-4',
       name: 'Data Science',
       code: 'DS',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-5',
+      name: 'Artificial Intelligence',
+      code: 'AI',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-6',
+      name: 'Cyber Security',
+      code: 'CYB',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-7',
+      name: 'Business Administration',
+      code: 'BA',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-8',
+      name: 'Mechanical Engineering',
+      code: 'ME',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-9',
+      name: 'Electrical Engineering',
+      code: 'EE',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-10',
+      name: 'Civil Engineering',
+      code: 'CE',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-11',
+      name: 'Electronics and Communication',
+      code: 'ECE',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-12',
+      name: 'Biotechnology',
+      code: 'BT',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-13',
+      name: 'Mathematics',
+      code: 'MATH',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-14',
+      name: 'Physics',
+      code: 'PHY',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-15',
+      name: 'Chemistry',
+      code: 'CHEM',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-16',
+      name: 'Economics',
+      code: 'ECON',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-17',
+      name: 'Psychology',
+      code: 'PSY',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-18',
+      name: 'English Literature',
+      code: 'ENG',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-19',
+      name: 'Nursing',
+      code: 'NURS',
+      collegeId: college.id,
+      createdAt: new Date().toISOString(),
+    },
+    {
+      id: 'course-20',
+      name: 'Architecture',
+      code: 'ARCH',
       collegeId: college.id,
       createdAt: new Date().toISOString(),
     },
@@ -135,6 +247,7 @@ export function initializeDemoData() {
     {
       id: 'timetable-1',
       day: 'Monday',
+      period: '1',
       startTime: '09:00',
       endTime: '11:00',
       subject: 'Data Structures',
@@ -147,6 +260,7 @@ export function initializeDemoData() {
     {
       id: 'timetable-2',
       day: 'Monday',
+      period: '3',
       startTime: '14:00',
       endTime: '16:00',
       subject: 'Database Systems',
@@ -159,6 +273,7 @@ export function initializeDemoData() {
     {
       id: 'timetable-3',
       day: 'Tuesday',
+      period: '2',
       startTime: '10:00',
       endTime: '12:00',
       subject: 'Web Development',
@@ -171,6 +286,7 @@ export function initializeDemoData() {
     {
       id: 'timetable-4',
       day: 'Wednesday',
+      period: '1',
       startTime: '09:00',
       endTime: '11:00',
       subject: 'Algorithms',
@@ -183,6 +299,7 @@ export function initializeDemoData() {
     {
       id: 'timetable-5',
       day: 'Thursday',
+      period: '3',
       startTime: '13:00',
       endTime: '15:00',
       subject: 'Software Engineering',
@@ -195,6 +312,7 @@ export function initializeDemoData() {
     {
       id: 'timetable-6',
       day: 'Friday',
+      period: '2',
       startTime: '11:00',
       endTime: '13:00',
       subject: 'Computer Networks',

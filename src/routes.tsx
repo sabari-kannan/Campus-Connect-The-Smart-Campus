@@ -9,6 +9,9 @@ import DemoSetup from './pages/DemoSetup';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminResources from './pages/admin/AdminResources';
+import AdminAnnouncements from './pages/admin/AdminAnnouncements';
+import AdminTimetable from './pages/admin/AdminTimetable';
+import AdminLabGuidance from './pages/admin/AdminLabGuidance';
 import DatabaseViewer from './pages/admin/DatabaseViewer';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -155,7 +158,7 @@ const routes: RouteConfig[] = [
     path: '/admin/announcements',
     element: (
       <ProtectedRoute requireAdmin>
-        <ComingSoon title="Manage Announcements" description="Create and manage campus announcements" />
+        <AdminAnnouncements />
       </ProtectedRoute>
     ),
     visible: false,
@@ -175,7 +178,7 @@ const routes: RouteConfig[] = [
     path: '/admin/timetable',
     element: (
       <ProtectedRoute requireAdmin>
-        <ComingSoon title="Manage Timetable" description="Edit class schedules and timings" />
+        <AdminTimetable />
       </ProtectedRoute>
     ),
     visible: false,
@@ -195,7 +198,7 @@ const routes: RouteConfig[] = [
     path: '/admin/lab-guidance',
     element: (
       <ProtectedRoute requireAdmin>
-        <ComingSoon title="Manage Lab Guidance" description="Upload lab work guidance documents" />
+        <AdminLabGuidance />
       </ProtectedRoute>
     ),
     visible: false,

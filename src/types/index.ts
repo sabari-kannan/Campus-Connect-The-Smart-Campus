@@ -62,8 +62,9 @@ export interface Resource {
 export interface TimetableEntry {
   id: string;
   day: string;
-  startTime: string;
-  endTime: string;
+  period: string;
+  startTime?: string;
+  endTime?: string;
   subject: string;
   courseId: string;
   year: string;
@@ -92,6 +93,8 @@ export interface LabGuidance {
   fileName: string;
   fileSize: number;
   courseId: string;
+  year: string;
+  language: string;
   labSession: string;
   collegeId: string;
   uploadedBy: string;

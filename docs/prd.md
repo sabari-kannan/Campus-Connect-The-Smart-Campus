@@ -9,22 +9,19 @@ CampusConnect
 CampusConnect is a comprehensive digital hub for college campuses that bridges the gap between students and administration. It provides a centralized platform for communication, resource sharing, and academic management, serving as a one-stop solution for campus life.
 
 ### 1.3 Technology Stack
-- Frontend Framework: Next.js
-- Backend & Database: Firebase with Real-Time Database
+- Frontend Framework: Next.js\n- Backend & Database: Firebase with Real-Time Database
 - AI Integration: Google Genkit
 - Responsive Design: Fully mobile and desktop compatible
 
-### 1.4 Database Architecture
-- Firebase Real-Time Database for instant data synchronization
-- Separate database instances for different data domains:
-  - User Authentication Database: Stores student and administrator credentials
+### 1.4 Database Architecture\n- Firebase Real-Time Database for instant data synchronization
+- Separate database instances for different data domains:\n  - User Authentication Database: Stores student and administrator credentials
   - Academic Resources Database: Manages course materials, past papers, and lab guidance documents\n  - Announcements Database: Handles campus-wide announcements and notifications with real-time updates
   - Timetable Database: Stores class schedules and course information with live editing capabilities
-  - Submissions Database: Manages student assignments and personal documents\n  - Course Management Database: Maintains course catalog and related metadata
+  - Submissions Database: Manages student assignments and personal documents
+  - Course Management Database: Maintains course catalog and related metadata
 - Each database can be independently accessed and managed through the admin interface
 - Clear data separation ensures better security, scalability, and maintenance
-- Real-time synchronization ensures instant updates across all connected clients
-
+- Real-time synchronization ensures instant updates across all connected clients\n
 ## 2. Core Features
 \n### 2.1 Role-Based Access Control
 - Dual-role system with distinct permissions and separate login portals
@@ -55,13 +52,14 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Personalized interface displaying:
   - Daily class timetable with real-time updates
   - Recent campus announcements with instant notifications
-  - Resource availability statistics\n  - Quick access to key features
+  - Resource availability statistics
+  - Quick access to key features
 - Live data synchronization for immediate content updates
 
 ### 2.4 Dynamic Resource Library
 - Admin capabilities:
   - Upload course materials and past question papers
-  - Categorize resources by course and academic year
+  - Categorize resources by course (all bachelor degree programs) and academic year
 - Student capabilities:
   - Browse and download resources
   - Built-in PDF viewer for convenient document preview
@@ -69,20 +67,22 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Real-time updates when new resources are added
 
 ### 2.5 Real-Time Announcements System
-- Admin broadcast functionality with instant delivery
-- Announcement components:
-  - Title
-  - Content body
-  - Optional image attachments
+- Admin capabilities:
+  - Create and publish announcements with text content\n  - Create and publish announcements with image attachments
+  - Announcement components: title, content body, optional image\n  - Instant delivery to all students\n- Student capabilities:
+  - View-only access to all announcements
+  - Cannot create, edit, or delete announcements
 - Instant visibility for all users without page refresh
 - Campus-wide distribution with real-time synchronization
-- Live notification badges for new announcements
-
-### 2.6 Interactive Timetable Management
-- Admin features:\n  - Edit and modify class schedules for all academic years
-  - Update course timings and locations with instant propagation
+- Live notification badges for new announcements\n
+### 2.6 Interactive Timetable Management\n- Timetable structure:
+  - 5-day weekly schedule (Monday to Friday)
+  - 5 periods per day\n- Admin features:
+  - Full edit and modify permissions for all class schedules
+  - Update course timings and locations with instant propagation\n  - Manage timetables for all academic years
 - Student features:
-  - Read-only view of weekly schedule
+  - View-only access to weekly schedule
+  - Cannot edit or modify timetable
   - Personalized timetable based on year and course
   - Real-time updates when admin makes changes
 
@@ -104,16 +104,20 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Instant feedback on answers
 
 #### 2.7.4 Lab Guidance Portal
-- Admin upload area for lab work guidance documents
-- Organized by course and lab session
-- Student access to relevant lab materials
+- Admin capabilities:
+  - Upload lab work guidance documents
+  - Categorize by academic year\n  - Categorize by programming language (multiple language options available)
+- Student capabilities:
+  - Browse and download lab guidance materials
+  - Filter by year selection
+  - Filter by programming language selection
+  - Built-in document viewer
 - Real-time updates when new lab guides are uploaded
 
 ### 2.8 Secure Document Management
 
 #### 2.8.1 Student Submissions Portal
-- Private upload area for assignments and personal documents
-- Secure file storage
+- Private upload area for assignments and personal documents\n- Secure file storage
 - Submission history tracking
 - Real-time status updates on submission reviews
 
@@ -125,24 +129,39 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 
 ### 2.9 Course Management
 - Admin-only feature
-- Dynamic course addition
-- Automatic integration into:
-  - Registration forms
+- Support for all bachelor degree programs including:
+  - Bachelor of Science (B.Sc.) in Computer Science
+  - Bachelor of Science (B.Sc.) in Information Technology
+  - Bachelor of Engineering (B.E.) in Computer Engineering
+  - Bachelor of Engineering (B.E.) in Electronics and Communication
+  - Bachelor of Engineering (B.E.) in Mechanical Engineering
+  - Bachelor of Engineering (B.E.) in Civil Engineering
+  - Bachelor of Engineering (B.E.) in Electrical Engineering
+  - Bachelor of Business Administration (BBA)
+  - Bachelor of Commerce (B.Com)\n  - Bachelor of Arts (B.A.) in English
+  - Bachelor of Arts (B.A.) in Economics
+  - Bachelor of Science (B.Sc.) in Mathematics
+  - Bachelor of Science (B.Sc.) in Physics\n  - Bachelor of Science (B.Sc.) in Chemistry
+  - Bachelor of Science (B.Sc.) in Biotechnology
+- Dynamic course addition capability
+- Automatic integration into:\n  - Registration forms
   - Resource categorization
   - Timetable options
-  - All relevant dropdowns and filters
-- Real-time updates across all system components
+  - All relevant dropdowns and filters\n- Real-time updates across all system components
 
-### 2.10 Database Visualization Dashboard\n- Admin-only feature
-- Visual representation of separate database structures\n- Display database contents in organized tables
+### 2.10 Database Visualization Dashboard
+- Admin-only feature\n- Visual representation of separate database structures
+- Display database contents in organized tables
 - Filter and search capabilities for each database
 - Export database data for backup or analysis
-- Real-time database statistics and usage metrics\n- Live monitoring of database changes and user activities
+- Real-time database statistics and usage metrics
+- Live monitoring of database changes and user activities
 
 ### 2.11 Real-Time Data Synchronization
 - Firebase Real-Time Database integration for instant updates
 - Automatic data synchronization across all connected devices
-- Live updates for:\n  - New announcements
+- Live updates for:
+  - New announcements
   - Timetable changes
   - Resource additions
   - Submission status updates
@@ -152,21 +171,24 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Offline support with automatic sync when connection restored
 
 ### 2.12 User Profile & Settings
-- Profile information management\n- Update personal details
+- Profile information management
+- Update personal details
 - Notification preferences configuration
-- Theme switcher (light/dark mode)\n- Account security settings
-\n## 3. Design Style\n
+- Theme switcher (light/dark mode)
+- Account security settings
+
+## 3. Design Style
+
 ### 3.1 Visual Design
 - Color Scheme: Professional academic palette with primary blue (#2563EB) for trust and reliability, complemented by neutral grays and white backgrounds for clarity
 - Layout: Card-based dashboard design with clear visual hierarchy and organized content sections
-- Typography: Clean sans-serif fonts with distinct heading sizes for easy content scanning
-- Interactive Elements: Rounded corners (8px radius) with subtle hover effects and smooth transitions for enhanced user experience
+- Typography: Clean sans-serif fonts with distinct heading sizes for easy content scanning\n- Interactive Elements: Rounded corners (8px radius) with subtle hover effects and smooth transitions for enhanced user experience
 - Real-time Indicators: Subtle pulse animations and notification badges to highlight live updates
 
-### 3.2 User Interface Characteristics\n- Clean and intuitive navigation structure
+### 3.2 User Interface Characteristics
+- Clean and intuitive navigation structure
 - Fully responsive across all device sizes
-- Consistent component styling throughout the application
-- Accessible design following WCAG guidelines\n- Modern, professional aesthetic suitable for academic environment
-- Separate login interfaces for students (Google login) and administrators (password login)
-- Clear visual separation of database sections in admin dashboard
+- Consistent component styling throughout the application\n- Accessible design following WCAG guidelines
+- Modern, professional aesthetic suitable for academic environment
+- Separate login interfaces for students (Google login) and administrators (password login)\n- Clear visual separation of database sections in admin dashboard
 - Live update indicators for real-time content changes
