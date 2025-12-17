@@ -11,22 +11,21 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 ### 1.3 Technology Stack
 - Frontend Framework: Next.js\n- Backend & Database: Firebase with Real-Time Database
 - AI Integration: Google Genkit
+- Video Integration: YouTube embedded player
 - Responsive Design: Fully mobile and desktop compatible
-
-### 1.4 Database Architecture\n- Firebase Real-Time Database for instant data synchronization
-- Separate database instances for different data domains:\n  - User Authentication Database: Stores student and administrator credentials
-  - Academic Resources Database: Manages course materials, past papers, and lab guidance documents
+\n### 1.4 Database Architecture
+- Firebase Real-Time Database for instant data synchronization
+- Separate database instances for different data domains:
+  - User Authentication Database: Stores student and administrator credentials\n  - Academic Resources Database: Manages course materials, past papers, and lab guidance documents
   - Announcements Database: Handles campus-wide announcements and notifications with real-time updates
   - Timetable Database: Stores class schedules and course information with live editing capabilities
-  - Submissions Database: Manages student assignments and personal documents
-  - Course Management Database: Maintains course catalog and related metadata
+  - Submissions Database: Manages student assignments and personal documents\n  - Course Management Database: Maintains course catalog and related metadata
 - Each database can be independently accessed and managed through the admin interface
 - Clear data separation ensures better security, scalability, and maintenance
 - Real-time synchronization ensures instant updates across all connected clients
 
 ## 2. Core Features
-
-### 2.1 Role-Based Access Control
+\n### 2.1 Role-Based Access Control
 - Dual-role system with distinct permissions and separate login portals
 - Student Role: Access to personal dashboard, resources, submissions, and AI tools via OSS Google login
 - Administrator Role: Independent login with dedicated password; full management capabilities including announcements, timetable editing, resource uploads, lab guide uploads, and student record viewing/editing
@@ -35,35 +34,36 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 
 #### 2.2.1 College Registration
 - One-time setup for administrators
-- College code: BRU06
-- Create master admin password for administrator login\n- Admin login uses separate password authentication (not Google login)
+- College code: BRU06\n- Create master admin password for administrator login
+- Admin login uses separate password authentication (not Google login)
 
 #### 2.2.2 Administrator Login
 - Dedicated admin login portal
 - Authentication via admin password (created during college registration)
 - Access to all administrative functions:
-  - Upload resources and announcements\n  - Upload lab guidance documents\n  - View and download student submissions
+  - Upload resources and announcements
+  - Upload lab guidance documents with YouTube video links
+  - View and download student submissions
   - Manage timetables and courses
   - Add and manage course catalog
-  - View separate database structures and contents
-\n#### 2.2.3 Student Registration
+  - View separate database structures and contents\n\n#### 2.2.3 Student Registration
 - Account creation using college-specific code
-- Required fields: name, email, academic year\n- Course selection: Students select their enrolled course from available courses added by admin
+- Required fields: name, email, academic year
+- Course selection: Students select their enrolled course from available courses added by admin
 - Secure authentication via OSS Google login
-
-### 2.3 Student Dashboard\n- Personalized interface displaying:\n  - Daily class timetable with real-time updates
-  - Recent campus announcements with instant notifications
-  - Resource availability statistics\n  - Quick access to key features
+\n### 2.3 Student Dashboard
+- Personalized interface displaying:
+  - Daily class timetable with real-time updates\n  - Recent campus announcements with instant notifications
+  - Resource availability statistics
+  - Quick access to key features
 - Live data synchronization for immediate content updates
-
-### 2.4 Dynamic Resource Library
-- Admin capabilities:
-  - Upload course materials and past question papers
+\n### 2.4 Dynamic Resource Library
+- Admin capabilities:\n  - Upload course materials and past question papers
   - Categorize resources by course (all bachelor degree programs) and academic year
 - Student capabilities:
-  - Browse and download resources
-  - Built-in PDF viewer for convenient document preview
-  - Search and filter by category
+  - Browse and download all resources uploaded by admin
+  - Built-in PDF viewer for convenient document preview\n  - Search and filter by category
+  - Download files directly to local device
 - Real-time updates when new resources are added
 
 ### 2.5 Real-Time Announcements System
@@ -72,7 +72,9 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
   - Create and publish announcements with image attachments
   - Announcement components: title, content body, optional image
   - Instant delivery to all students
-- Student capabilities:\n  - View-only access to all announcements
+- Student capabilities:
+  - View all announcements posted by admin
+  - Download image attachments from announcements
   - Cannot create, edit, or delete announcements
 - Instant visibility for all users without page refresh
 - Campus-wide distribution with real-time synchronization
@@ -87,30 +89,42 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
   - Update course timings and locations with instant propagation
   - Manage timetables for all academic years
 - Student features:
-  - View-only access to weekly schedule
+  - View all timetables created by admin
   - Cannot edit or modify timetable
-  - Personalized timetable based on year and course
-  - Real-time updates when admin makes changes\n
+  - Personalized timetable based on year and course\n  - Real-time updates when admin makes changes
+
 ### 2.7 AI-Powered Academic Tools (Genkit Integration)
 
-#### 2.7.1 AI Chat Assistant
-- General-purpose conversational support
-- Context-aware responses incorporating registered user information\n- Academic guidance and query resolution\n
-#### 2.7.2 Code Snippet Generator\n- Multi-language code generation\n- Detailed explanations for generated code
-- Support for various programming languages
+#### 2.7.1 AI Chat Assistant\n- General-purpose conversational support
+- Context-aware responses incorporating registered user information
+- Academic guidance and query resolution
 
-#### 2.7.3 Daily Quiz\n- New multiple-choice programming question each day
+#### 2.7.2 Code Snippet Generator
+- Multi-language code generation
+- Detailed explanations for generated code
+- Support for various programming languages
+\n#### 2.7.3 Daily Quiz
+- New multiple-choice programming question each day
 - Automated question rotation
 - Instant feedback on answers
-
-#### 2.7.4 Lab Guidance Portal
+\n#### 2.7.4 Lab Guidance Portal
 - Admin capabilities:
-  - Upload lab work guidance documents\n  - Categorize by academic year
+  - Upload lab work guidance documents
+  - Add YouTube video links for each lab guidance
+  - Categorize by academic year
   - Categorize by programming language (multiple language options available)
 - Student capabilities:
-  - Browse and download lab guidance materials\n  - Filter by year selection\n  - Filter by programming language selection
+  - Browse and download lab guidance materials uploaded by admin
+  - Filter by year selection
+  - Filter by programming language selection
+  - Watch embedded YouTube videos for selected programs
+  - Execute and practice programming concepts demonstrated in videos
   - Built-in document viewer
 - Real-time updates when new lab guides are uploaded
+- YouTube video integration:\n  - Embedded video player within the platform
+  - Students can select specific programming topics to view corresponding videos
+  - Video playback controls and quality settings
+  - Seamless integration with lab guidance documents
 
 ### 2.8 Secure Document Management
 
@@ -118,37 +132,37 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Student capabilities:
   - Upload assignments, projects, and other teacher-requested files
   - Organize submissions by course and assignment type
-  - Track submission history and status
-  - View feedback from administrators
-- Secure file storage with real-time upload status
-- Support for multiple file formats\n- Submission timestamp tracking
-\n#### 2.8.2 Admin Submissions Management
+  - Track submission history and status\n  - View feedback from administrators\n- Secure file storage with real-time upload status
+- Support for multiple file formats
+- Submission timestamp tracking
+
+#### 2.8.2 Admin Submissions Management
 - Password-protected access via admin login
-- View all student submissions organized by:\n  - Academic year
+- View all student submissions organized by:
+  - Academic year
   - Course
-  - Student name
-  - Submission date
+  - Student name\n  - Submission date
 - Download submitted files for review
 - Filter and search capabilities for efficient management
 - Real-time updates when new submissions are uploaded
 
 ### 2.9 Course Management
 - Admin capabilities:
-  - Add new courses to the system
-  - Edit existing course information
-  - Remove courses when no longer offered
+  - Add new courses to the system\n  - Edit existing course information\n  - Remove courses when no longer offered
   - Manage course metadata (course code, name, description)
-- Student capabilities:\n  - Select enrolled course during registration from available courses
-  - View course information\n- Dynamic course integration:\n  - Automatically appears in student registration form
-  - Updates resource categorization options
-  - Reflects in timetable management
+- Student capabilities:
+  - Select enrolled course during registration from available courses
+  - View course information
+- Dynamic course integration:
+  - Automatically appears in student registration form
+  - Updates resource categorization options\n  - Reflects in timetable management
   - Integrates with all relevant dropdowns and filters
-- Real-time updates across all system components when courses are modified
-
+- Real-time updates across all system components when courses are modified\n
 ### 2.10 Database Visualization Dashboard
 - Admin-only feature
 - Visual representation of separate database structures
-- Display database contents in organized tables\n- Filter and search capabilities for each database
+- Display database contents in organized tables
+- Filter and search capabilities for each database
 - Export database data for backup or analysis
 - Real-time database statistics and usage metrics
 - Live monitoring of database changes and user activities
@@ -156,21 +170,18 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 ### 2.11 Real-Time Data Synchronization
 - Firebase Real-Time Database integration for instant updates
 - Automatic data synchronization across all connected devices
-- Live updates for:
-  - New announcements\n  - Timetable changes
-  - Resource additions
+- Live updates for:\n  - New announcements
+  - Timetable changes\n  - Resource additions
   - Submission status updates
   - Course modifications
 - No page refresh required for content updates
 - Optimized data listeners for efficient bandwidth usage
 - Offline support with automatic sync when connection restored
-
-### 2.12 User Profile & Settings
+\n### 2.12 User Profile & Settings
 - Profile information management
-- Update personal details
-- Notification preferences configuration\n- Theme switcher (light/dark mode)
-- Account security settings
-
+- Update personal details\n- Notification preferences configuration
+- Theme switcher (light/dark mode)
+- Account security settings\n
 ## 3. Design Style
 
 ### 3.1 Visual Design
@@ -179,6 +190,7 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Typography: Clean sans-serif fonts with distinct heading sizes for easy content scanning
 - Interactive Elements: Rounded corners (8px radius) with subtle hover effects and smooth transitions for enhanced user experience
 - Real-time Indicators: Subtle pulse animations and notification badges to highlight live updates
+- Video Player: Embedded YouTube player with responsive sizing and standard playback controls
 
 ### 3.2 User Interface Characteristics
 - Clean and intuitive navigation structure
@@ -189,3 +201,4 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Separate login interfaces for students (Google login) and administrators (password login)
 - Clear visual separation of database sections in admin dashboard
 - Live update indicators for real-time content changes
+- Seamless video integration within lab guidance interface

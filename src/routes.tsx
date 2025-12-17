@@ -16,6 +16,10 @@ import AdminCourses from './pages/admin/AdminCourses';
 import AdminSubmissions from './pages/admin/AdminSubmissions';
 import DatabaseViewer from './pages/admin/DatabaseViewer';
 import StudentSubmissions from './pages/StudentSubmissions';
+import StudentResources from './pages/StudentResources';
+import StudentTimetable from './pages/StudentTimetable';
+import StudentAnnouncements from './pages/StudentAnnouncements';
+import StudentLabGuidance from './pages/StudentLabGuidance';
 import ProtectedRoute from './components/ProtectedRoute';
 
 interface RouteConfig {
@@ -75,7 +79,7 @@ const routes: RouteConfig[] = [
     path: '/resources',
     element: (
       <ProtectedRoute>
-        <ComingSoon title="Resource Library" description="Browse and download course materials and past papers" />
+        <StudentResources />
       </ProtectedRoute>
     ),
     visible: false,
@@ -85,7 +89,7 @@ const routes: RouteConfig[] = [
     path: '/timetable',
     element: (
       <ProtectedRoute>
-        <ComingSoon title="Timetable" description="View your weekly class schedule" />
+        <StudentTimetable />
       </ProtectedRoute>
     ),
     visible: false,
@@ -95,7 +99,7 @@ const routes: RouteConfig[] = [
     path: '/announcements',
     element: (
       <ProtectedRoute>
-        <ComingSoon title="Announcements" description="View all campus announcements" />
+        <StudentAnnouncements />
       </ProtectedRoute>
     ),
     visible: false,
@@ -105,7 +109,7 @@ const routes: RouteConfig[] = [
     path: '/lab-guidance',
     element: (
       <ProtectedRoute>
-        <ComingSoon title="Lab Guidance" description="Access lab work guidance documents" />
+        <StudentLabGuidance />
       </ProtectedRoute>
     ),
     visible: false,
