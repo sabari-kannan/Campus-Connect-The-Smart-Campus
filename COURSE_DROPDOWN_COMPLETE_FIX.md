@@ -219,26 +219,35 @@ const loadData = () => {
 
 When you click the dropdown, you should see:
 
-1. **Computer Science** (CS)
-2. **Software Engineering** (SE)
-3. **Information Technology** (IT)
-4. **Data Science** (DS)
-5. **Artificial Intelligence** (AI)
-6. **Cyber Security** (CYB)
-7. **Business Administration** (BA)
-8. **Mechanical Engineering** (ME)
-9. **Electrical Engineering** (EE)
-10. **Civil Engineering** (CE)
-11. **Electronics and Communication** (ECE)
-12. **Biotechnology** (BT)
-13. **Mathematics** (MATH)
-14. **Physics** (PHY)
-15. **Chemistry** (CHEM)
-16. **Economics** (ECON)
-17. **Psychology** (PSY)
-18. **English Literature** (ENG)
-19. **Nursing** (NUR)
-20. **Architecture** (ARCH)
+### Computer Science & Technology
+1. **Bachelor of Computer Applications (BCA)**
+2. **B.Sc. Computer Science**
+3. **B.Sc. Information Technology**
+4. **B.Sc. Data Science**
+5. **B.Sc. Artificial Intelligence**
+6. **B.Sc. Cyber Security**
+
+### Physical Sciences
+7. **B.Sc. Physics**
+8. **B.Sc. Chemistry**
+9. **B.Sc. Geology**
+
+### Mathematical Sciences
+10. **B.Sc. Mathematics**
+11. **B.Sc. Statistics**
+
+### Life Sciences
+12. **B.Sc. Biotechnology**
+13. **B.Sc. Microbiology**
+14. **B.Sc. Biochemistry**
+15. **B.Sc. Zoology**
+16. **B.Sc. Botany**
+
+### Interdisciplinary Sciences
+17. **B.Sc. Environmental Science**
+18. **B.Sc. Electronics**
+19. **B.Sc. Astronomy**
+20. **B.Sc. Forensic Science**
 
 ## Troubleshooting
 
