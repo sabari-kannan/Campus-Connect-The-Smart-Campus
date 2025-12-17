@@ -133,13 +133,24 @@ export default function AdminTimetable() {
                   <SelectValue placeholder="Select course" />
                 </SelectTrigger>
                 <SelectContent>
-                  {courses.map((course) => (
-                    <SelectItem key={course.id} value={course.id}>
-                      {course.name}
-                    </SelectItem>
-                  ))}
+                  {courses.length === 0 ? (
+                    <div className="px-2 py-6 text-center text-sm text-muted-foreground">
+                      No courses available. Please add courses first.
+                    </div>
+                  ) : (
+                    courses.map((course) => (
+                      <SelectItem key={course.id} value={course.id}>
+                        {course.name}
+                      </SelectItem>
+                    ))
+                  )}
                 </SelectContent>
               </Select>
+              {courses.length > 0 && (
+                <p className="text-xs text-muted-foreground mt-1">
+                  {courses.length} courses available
+                </p>
+              )}
             </div>
             <div>
               <Label>Year</Label>

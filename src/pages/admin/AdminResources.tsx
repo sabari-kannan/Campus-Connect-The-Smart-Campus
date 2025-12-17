@@ -131,13 +131,24 @@ export default function AdminResources() {
                     <SelectValue placeholder="Select course" />
                   </SelectTrigger>
                   <SelectContent>
-                    {courses.map((c) => (
-                      <SelectItem key={c.id} value={c.id}>
-                        {c.name}
-                      </SelectItem>
-                    ))}
+                    {courses.length === 0 ? (
+                      <div className="px-2 py-6 text-center text-sm text-muted-foreground">
+                        No courses available. Please add courses first.
+                      </div>
+                    ) : (
+                      courses.map((c) => (
+                        <SelectItem key={c.id} value={c.id}>
+                          {c.name}
+                        </SelectItem>
+                      ))
+                    )}
                   </SelectContent>
                 </Select>
+                {courses.length > 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    {courses.length} courses available
+                  </p>
+                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="year">Year</Label>
