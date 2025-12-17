@@ -66,6 +66,10 @@ class StorageService {
     return this.getUsers().find((u) => u.email === email);
   }
 
+  getUsersByCollege(collegeId: string): User[] {
+    return this.getUsers().filter((u) => u.collegeId === collegeId);
+  }
+
   getColleges(): College[] {
     return this.getItem<College>(STORAGE_KEYS.COLLEGES);
   }

@@ -12,7 +12,10 @@ import AdminResources from './pages/admin/AdminResources';
 import AdminAnnouncements from './pages/admin/AdminAnnouncements';
 import AdminTimetable from './pages/admin/AdminTimetable';
 import AdminLabGuidance from './pages/admin/AdminLabGuidance';
+import AdminCourses from './pages/admin/AdminCourses';
+import AdminSubmissions from './pages/admin/AdminSubmissions';
 import DatabaseViewer from './pages/admin/DatabaseViewer';
+import StudentSubmissions from './pages/StudentSubmissions';
 import ProtectedRoute from './components/ProtectedRoute';
 
 interface RouteConfig {
@@ -112,7 +115,7 @@ const routes: RouteConfig[] = [
     path: '/submissions',
     element: (
       <ProtectedRoute>
-        <ComingSoon title="My Submissions" description="View and manage your submissions" />
+        <StudentSubmissions />
       </ProtectedRoute>
     ),
     visible: false,
@@ -188,7 +191,7 @@ const routes: RouteConfig[] = [
     path: '/admin/courses',
     element: (
       <ProtectedRoute requireAdmin>
-        <ComingSoon title="Manage Courses" description="Add and manage course offerings" />
+        <AdminCourses />
       </ProtectedRoute>
     ),
     visible: false,
@@ -208,7 +211,7 @@ const routes: RouteConfig[] = [
     path: '/admin/submissions',
     element: (
       <ProtectedRoute requireAdmin>
-        <ComingSoon title="Student Records" description="View and manage student submissions" />
+        <AdminSubmissions />
       </ProtectedRoute>
     ),
     visible: false,

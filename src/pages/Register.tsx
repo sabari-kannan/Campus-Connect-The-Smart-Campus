@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { storageService } from '@/services/storage';
-import type { User } from '@/types';
+import type { User, Course } from '@/types';
 import { toast } from 'sonner';
 import { GraduationCap } from 'lucide-react';
 
@@ -17,7 +17,26 @@ export default function Register() {
   const [course, setCourse] = useState('');
   const [year, setYear] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [collegeId, setCollegeId] = useState('');
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (collegeCode.length >= 3) {
+      const college = storageService.getCollegeByCode(collegeCode);
+      if (college) {
+        setCollegeId(college.id);
+        const collegeCourses = storageService.getCoursesByCollege(college.id);
+        setCourses(collegeCourses);
+      } else {
+        setCollegeId('');
+        setCourses([]);
+      }
+    } else {
+      setCollegeId('');
+      setCourses([]);
+    }
+  }, [collegeCode]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,13 +125,23 @@ export default function Register() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="course">Course</Label>
-              <Input
-                id="course"
-                placeholder="e.g., Computer Science"
-                value={course}
-                onChange={(e) => setCourse(e.target.value)}
-                required
-              />
+              <Select value={course} onValueChange={setCourse} required disabled={courses.length === 0}>
+                <SelectTrigger>
+                  <SelectValue placeholder={courses.length === 0 ? "Enter college code first" : "Select your course"} />
+                </SelectTrigger>
+                <SelectContent>
+                  {courses.map((c) => (
+                    <SelectItem key={c.id} value={c.name}>
+                      {c.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {courses.length > 0 && (
+                <p className="text-xs text-muted-foreground">
+                  {courses.length} {courses.length === 1 ? 'course' : 'courses'} available
+                </p>
+              )}
             </div>
             <div className="space-y-2">
               <Label htmlFor="year">Academic Year</Label>

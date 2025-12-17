@@ -42,20 +42,18 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 - Dedicated admin login portal
 - Authentication via admin password (created during college registration)
 - Access to all administrative functions:
-  - Upload resources and announcements\n  - Upload lab guidance documents\n  - View and edit student submissions
+  - Upload resources and announcements\n  - Upload lab guidance documents\n  - View and download student submissions
   - Manage timetables and courses
+  - Add and manage course catalog
   - View separate database structures and contents
 \n#### 2.2.3 Student Registration
 - Account creation using college-specific code
-- Required fields: name, email, academic year, course
+- Required fields: name, email, academic year\n- Course selection: Students select their enrolled course from available courses added by admin
 - Secure authentication via OSS Google login
 
-### 2.3 Student Dashboard
-- Personalized interface displaying:
-  - Daily class timetable with real-time updates
+### 2.3 Student Dashboard\n- Personalized interface displaying:\n  - Daily class timetable with real-time updates
   - Recent campus announcements with instant notifications
-  - Resource availability statistics
-  - Quick access to key features
+  - Resource availability statistics\n  - Quick access to key features
 - Live data synchronization for immediate content updates
 
 ### 2.4 Dynamic Resource Library
@@ -67,15 +65,17 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
   - Built-in PDF viewer for convenient document preview
   - Search and filter by category
 - Real-time updates when new resources are added
-\n### 2.5 Real-Time Announcements System
+
+### 2.5 Real-Time Announcements System
 - Admin capabilities:
-  - Create and publish announcements with text content\n  - Create and publish announcements with image attachments
+  - Create and publish announcements with text content
+  - Create and publish announcements with image attachments
   - Announcement components: title, content body, optional image
   - Instant delivery to all students
-- Student capabilities:
-  - View-only access to all announcements
+- Student capabilities:\n  - View-only access to all announcements
   - Cannot create, edit, or delete announcements
-- Instant visibility for all users without page refresh\n- Campus-wide distribution with real-time synchronization
+- Instant visibility for all users without page refresh
+- Campus-wide distribution with real-time synchronization
 - Live notification badges for new announcements
 
 ### 2.6 Interactive Timetable Management
@@ -84,91 +84,80 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
   - 5 periods per day
 - Admin features:
   - Full edit and modify permissions for all class schedules
-  - Update course timings and locations with instant propagation\n  - Manage timetables for all academic years
+  - Update course timings and locations with instant propagation
+  - Manage timetables for all academic years
 - Student features:
   - View-only access to weekly schedule
-  - Cannot edit or modify timetable\n  - Personalized timetable based on year and course
-  - Real-time updates when admin makes changes
+  - Cannot edit or modify timetable
+  - Personalized timetable based on year and course
+  - Real-time updates when admin makes changes\n
+### 2.7 AI-Powered Academic Tools (Genkit Integration)
 
-### 2.7 AI-Powered Academic Tools (Genkit Integration)\n
 #### 2.7.1 AI Chat Assistant
-- General-purpose conversational support\n- Context-aware responses incorporating registered user information
-- Academic guidance and query resolution
-
-#### 2.7.2 Code Snippet Generator
-- Multi-language code generation
-- Detailed explanations for generated code
+- General-purpose conversational support
+- Context-aware responses incorporating registered user information\n- Academic guidance and query resolution\n
+#### 2.7.2 Code Snippet Generator\n- Multi-language code generation\n- Detailed explanations for generated code
 - Support for various programming languages
 
-#### 2.7.3 Daily Quiz
-- New multiple-choice programming question each day
+#### 2.7.3 Daily Quiz\n- New multiple-choice programming question each day
 - Automated question rotation
 - Instant feedback on answers
 
 #### 2.7.4 Lab Guidance Portal
 - Admin capabilities:
-  - Upload lab work guidance documents
-  - Categorize by academic year
+  - Upload lab work guidance documents\n  - Categorize by academic year
   - Categorize by programming language (multiple language options available)
 - Student capabilities:
-  - Browse and download lab guidance materials
-  - Filter by year selection
-  - Filter by programming language selection
+  - Browse and download lab guidance materials\n  - Filter by year selection\n  - Filter by programming language selection
   - Built-in document viewer
 - Real-time updates when new lab guides are uploaded
 
-### 2.8 Secure Document Management\n
-#### 2.8.1 Student Submissions Portal\n- Private upload area for assignments and personal documents
-- Secure file storage
-- Submission history tracking
-- Real-time status updates on submission reviews
+### 2.8 Secure Document Management
 
-#### 2.8.2 Admin Records Management
+#### 2.8.1 Student Submissions Portal
+- Student capabilities:
+  - Upload assignments, projects, and other teacher-requested files
+  - Organize submissions by course and assignment type
+  - Track submission history and status
+  - View feedback from administrators
+- Secure file storage with real-time upload status
+- Support for multiple file formats\n- Submission timestamp tracking
+\n#### 2.8.2 Admin Submissions Management
 - Password-protected access via admin login
-- View and edit all student submissions
-- Filter submissions by academic year
-- Download and review capabilities
-- Edit submission details and status with instant updates to students
+- View all student submissions organized by:\n  - Academic year
+  - Course
+  - Student name
+  - Submission date
+- Download submitted files for review
+- Filter and search capabilities for efficient management
+- Real-time updates when new submissions are uploaded
 
 ### 2.9 Course Management
-- Admin-only feature
-- Support for all bachelor degree programs including:
-  - Bachelor of Computer Applications (BCA)
-  - Bachelor of Science (B.Sc.) in Computer Science
-  - Bachelor of Science (B.Sc.) in Information Technology
-  - Bachelor of Science (B.Sc.) in Mathematics
-  - Bachelor of Science (B.Sc.) in Physics\n  - Bachelor of Science (B.Sc.) in Chemistry
-  - Bachelor of Science (B.Sc.) in Biotechnology\n  - Bachelor of Science (B.Sc.) in Data Science
-  - Bachelor of Science (B.Sc.) in Statistics
-  - Bachelor of Science (B.Sc.) in Environmental Science
-  - Bachelor of Engineering (B.E.) in Computer Engineering
-  - Bachelor of Engineering (B.E.) in Electronics and Communication
-  - Bachelor of Engineering (B.E.) in Mechanical Engineering
-  - Bachelor of Engineering (B.E.) in Civil Engineering\n  - Bachelor of Engineering (B.E.) in Electrical Engineering\n  - Bachelor of Business Administration (BBA)
-  - Bachelor of Commerce (B.Com)
-  - Bachelor of Arts (B.A.) in English
-  - Bachelor of Arts (B.A.) in Economics
-- Dynamic course addition capability
-- Automatic integration into:
-  - Registration forms
-  - Resource categorization
-  - Timetable options
-  - All relevant dropdowns and filters
-- Real-time updates across all system components
+- Admin capabilities:
+  - Add new courses to the system
+  - Edit existing course information
+  - Remove courses when no longer offered
+  - Manage course metadata (course code, name, description)
+- Student capabilities:\n  - Select enrolled course during registration from available courses
+  - View course information\n- Dynamic course integration:\n  - Automatically appears in student registration form
+  - Updates resource categorization options
+  - Reflects in timetable management
+  - Integrates with all relevant dropdowns and filters
+- Real-time updates across all system components when courses are modified
 
 ### 2.10 Database Visualization Dashboard
 - Admin-only feature
 - Visual representation of separate database structures
-- Display database contents in organized tables
-- Filter and search capabilities for each database\n- Export database data for backup or analysis
+- Display database contents in organized tables\n- Filter and search capabilities for each database
+- Export database data for backup or analysis
 - Real-time database statistics and usage metrics
-- Live monitoring of database changes and user activities\n
+- Live monitoring of database changes and user activities
+
 ### 2.11 Real-Time Data Synchronization
 - Firebase Real-Time Database integration for instant updates
 - Automatic data synchronization across all connected devices
 - Live updates for:
-  - New announcements
-  - Timetable changes
+  - New announcements\n  - Timetable changes
   - Resource additions
   - Submission status updates
   - Course modifications
@@ -179,22 +168,24 @@ CampusConnect is a comprehensive digital hub for college campuses that bridges t
 ### 2.12 User Profile & Settings
 - Profile information management
 - Update personal details
-- Notification preferences configuration
-- Theme switcher (light/dark mode)
+- Notification preferences configuration\n- Theme switcher (light/dark mode)
 - Account security settings
 
 ## 3. Design Style
 
 ### 3.1 Visual Design
-- Color Scheme: Professional academic palette with primary blue (#2563EB) for trust and reliability, complemented by neutral grays and white backgrounds for clarity\n- Layout: Card-based dashboard design with clear visual hierarchy and organized content sections
+- Color Scheme: Professional academic palette with primary blue (#2563EB) for trust and reliability, complemented by neutral grays and white backgrounds for clarity
+- Layout: Card-based dashboard design with clear visual hierarchy and organized content sections
 - Typography: Clean sans-serif fonts with distinct heading sizes for easy content scanning
 - Interactive Elements: Rounded corners (8px radius) with subtle hover effects and smooth transitions for enhanced user experience
 - Real-time Indicators: Subtle pulse animations and notification badges to highlight live updates
 
 ### 3.2 User Interface Characteristics
-- Clean and intuitive navigation structure\n- Fully responsive across all device sizes
+- Clean and intuitive navigation structure
+- Fully responsive across all device sizes
 - Consistent component styling throughout the application
 - Accessible design following WCAG guidelines
 - Modern, professional aesthetic suitable for academic environment
 - Separate login interfaces for students (Google login) and administrators (password login)
-- Clear visual separation of database sections in admin dashboard\n- Live update indicators for real-time content changes
+- Clear visual separation of database sections in admin dashboard
+- Live update indicators for real-time content changes
