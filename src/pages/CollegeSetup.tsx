@@ -7,10 +7,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { storageService } from '@/services/storage';
 import type { College, User } from '@/types';
 import { toast } from 'sonner';
-import { GraduationCap, Copy, Check } from 'lucide-react';
+import { GraduationCap, Copy, Check, RefreshCw } from 'lucide-react';
 
 export default function CollegeSetup() {
   const [collegeName, setCollegeName] = useState('');
+  const [collegeCode, setCollegeCode] = useState('');
   const [adminName, setAdminName] = useState('');
   const [adminEmail, setAdminEmail] = useState('');
   const [adminPassword, setAdminPassword] = useState('');
@@ -23,18 +24,39 @@ export default function CollegeSetup() {
     return `CC${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
   };
 
+  const handleGenerateCode = () => {
+    const newCode = generateCollegeCode();
+    setCollegeCode(newCode);
+    toast.success('College code generated!');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     try {
-      const collegeCode = generateCollegeCode();
+      // Validate college code
+      if (!collegeCode || collegeCode.trim().length < 4) {
+        toast.error('Please enter or generate a valid college code (minimum 4 characters)');
+        setIsLoading(false);
+        return;
+      }
+
+      // Check if code already exists
+      const existingCollege = storageService.getCollegeByCode(collegeCode.trim().toUpperCase());
+      if (existingCollege) {
+        toast.error('This college code is already taken. Please use a different code.');
+        setIsLoading(false);
+        return;
+      }
+
       const collegeId = `college_${Date.now()}`;
+      const finalCode = collegeCode.trim().toUpperCase();
 
       const college: College = {
         id: collegeId,
         name: collegeName,
-        code: collegeCode,
+        code: finalCode,
         adminPassword,
         createdAt: new Date().toISOString(),
       };
@@ -52,7 +74,7 @@ export default function CollegeSetup() {
       storageService.addCollege(college);
       storageService.addUser(adminUser);
 
-      setGeneratedCode(collegeCode);
+      setGeneratedCode(finalCode);
       toast.success('College setup successful!');
     } catch (error) {
       toast.error('Failed to setup college');
@@ -136,6 +158,33 @@ export default function CollegeSetup() {
                 onChange={(e) => setCollegeName(e.target.value)}
                 required
               />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="collegeCode">College Code *</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="collegeCode"
+                  placeholder="Enter or generate a code"
+                  value={collegeCode}
+                  onChange={(e) => setCollegeCode(e.target.value.toUpperCase())}
+                  required
+                  minLength={4}
+                  maxLength={20}
+                  className="flex-1"
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={handleGenerateCode}
+                  className="shrink-0"
+                >
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  Generate
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Students will use this code to register. You can enter your own or generate one.
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="adminName">Admin Name</Label>
