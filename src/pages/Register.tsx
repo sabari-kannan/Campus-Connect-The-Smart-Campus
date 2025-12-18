@@ -60,6 +60,7 @@ export default function Register() {
       const newUser: User = {
         id: `user_${Date.now()}`,
         email,
+        password: 'student123',
         name,
         role: 'student',
         collegeId: college.id,

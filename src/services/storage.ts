@@ -49,15 +49,6 @@ class StorageService {
     this.setUsers(users);
   }
 
-  updateUser(userId: string, updates: Partial<User>): void {
-    const users = this.getUsers();
-    const index = users.findIndex((u) => u.id === userId);
-    if (index !== -1) {
-      users[index] = { ...users[index], ...updates };
-      this.setUsers(users);
-    }
-  }
-
   getUserById(userId: string): User | undefined {
     return this.getUsers().find((u) => u.id === userId);
   }
@@ -68,6 +59,20 @@ class StorageService {
 
   getUsersByCollege(collegeId: string): User[] {
     return this.getUsers().filter((u) => u.collegeId === collegeId);
+  }
+
+  updateUser(user: User): void {
+    const users = this.getUsers();
+    const index = users.findIndex((u) => u.id === user.id);
+    if (index !== -1) {
+      users[index] = user;
+      this.setUsers(users);
+      
+      const currentUser = this.getCurrentUser();
+      if (currentUser && currentUser.id === user.id) {
+        this.setCurrentUser(user);
+      }
+    }
   }
 
   getColleges(): College[] {
@@ -90,6 +95,15 @@ class StorageService {
 
   getCollegeById(id: string): College | undefined {
     return this.getColleges().find((c) => c.id === id);
+  }
+
+  updateCollege(college: College): void {
+    const colleges = this.getColleges();
+    const index = colleges.findIndex((c) => c.id === college.id);
+    if (index !== -1) {
+      colleges[index] = college;
+      this.setColleges(colleges);
+    }
   }
 
   getCourses(): Course[] {

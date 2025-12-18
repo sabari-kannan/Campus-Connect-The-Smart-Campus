@@ -23,6 +23,7 @@ export function initializeDemoData() {
   const admin: User = {
     id: 'user-admin-1',
     email: 'admin@brunel.edu',
+    password: 'admin123',
     name: 'Admin User',
     role: 'admin',
     collegeId: college.id,
@@ -180,6 +181,7 @@ export function initializeDemoData() {
     {
       id: 'user-student-1',
       email: 'john.doe@student.brunel.edu',
+      password: 'student123',
       name: 'John Doe',
       role: 'student',
       collegeId: college.id,
@@ -190,6 +192,7 @@ export function initializeDemoData() {
     {
       id: 'user-student-2',
       email: 'jane.smith@student.brunel.edu',
+      password: 'student123',
       name: 'Jane Smith',
       role: 'student',
       collegeId: college.id,
@@ -200,6 +203,7 @@ export function initializeDemoData() {
     {
       id: 'user-student-3',
       email: 'mike.johnson@student.brunel.edu',
+      password: 'student123',
       name: 'Mike Johnson',
       role: 'student',
       collegeId: college.id,

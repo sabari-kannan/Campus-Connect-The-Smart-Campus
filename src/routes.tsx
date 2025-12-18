@@ -4,6 +4,7 @@ import Register from './pages/Register';
 import CollegeSetup from './pages/CollegeSetup';
 import Dashboard from './pages/Dashboard';
 import AITools from './pages/AITools';
+import Settings from './pages/Settings';
 import ComingSoon from './pages/ComingSoon';
 import DemoSetup from './pages/DemoSetup';
 import AdminLogin from './pages/AdminLogin';
@@ -125,11 +126,21 @@ const routes: RouteConfig[] = [
     visible: false,
   },
   {
+    name: 'Settings',
+    path: '/settings',
+    element: (
+      <ProtectedRoute>
+        <Settings />
+      </ProtectedRoute>
+    ),
+    visible: false,
+  },
+  {
     name: 'Profile',
     path: '/profile',
     element: (
       <ProtectedRoute>
-        <ComingSoon title="Profile & Settings" description="Manage your profile and preferences" />
+        <Settings />
       </ProtectedRoute>
     ),
     visible: false,

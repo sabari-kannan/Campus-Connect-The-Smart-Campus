@@ -68,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       adminUser = {
         id: `admin-${college.id}`,
         email: `admin@${college.code.toLowerCase()}.edu`,
+        password: college.adminPassword,
         name: 'Administrator',
         role: 'admin',
         collegeId: college.id,

@@ -42,6 +42,7 @@ export default function CollegeSetup() {
       const adminUser: User = {
         id: `user_${Date.now()}`,
         email: adminEmail,
+        password: adminPassword,
         name: adminName,
         role: 'admin',
         collegeId,
