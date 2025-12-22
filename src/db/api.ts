@@ -74,7 +74,13 @@ export const createCollege = async (college: Omit<College, 'id' | 'createdAt'>):
     .select()
     .single();
 
-  if (error) throw error;
+  if (error) {
+    console.error('Supabase error creating college:', error);
+    throw new Error(error.message || 'Failed to create college');
+  }
+  if (!data) {
+    throw new Error('No data returned from college creation');
+  }
   return toCamelCase(data);
 };
 
@@ -134,7 +140,13 @@ export const createUser = async (user: Omit<User, 'id' | 'createdAt'>): Promise<
     .select()
     .single();
 
-  if (error) throw error;
+  if (error) {
+    console.error('Supabase error creating user:', error);
+    throw new Error(error.message || 'Failed to create user');
+  }
+  if (!data) {
+    throw new Error('No data returned from user creation');
+  }
   return toCamelCase(data);
 };
 

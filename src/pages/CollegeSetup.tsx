@@ -69,9 +69,23 @@ export default function CollegeSetup() {
 
       setGeneratedCode(finalCode);
       toast.success('College setup successful!');
-    } catch (error) {
+    } catch (error: any) {
       console.error('College setup error:', error);
-      toast.error('Failed to setup college');
+      
+      // Show detailed error message
+      let errorMessage = 'Failed to setup college';
+      if (error?.message) {
+        errorMessage = error.message;
+      } else if (error?.error_description) {
+        errorMessage = error.error_description;
+      } else if (typeof error === 'string') {
+        errorMessage = error;
+      }
+      
+      toast.error(errorMessage, {
+        duration: 5000,
+        description: 'Please check the console for more details'
+      });
     } finally {
       setIsLoading(false);
     }

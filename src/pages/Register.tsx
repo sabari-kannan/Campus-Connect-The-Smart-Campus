@@ -85,9 +85,23 @@ export default function Register() {
 
       toast.success('Registration successful! You can now login.');
       navigate('/login');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Registration error:', error);
-      toast.error('Registration failed');
+      
+      // Show detailed error message
+      let errorMessage = 'Registration failed';
+      if (error?.message) {
+        errorMessage = error.message;
+      } else if (error?.error_description) {
+        errorMessage = error.error_description;
+      } else if (typeof error === 'string') {
+        errorMessage = error;
+      }
+      
+      toast.error(errorMessage, {
+        duration: 5000,
+        description: 'Please check the console for more details'
+      });
     } finally {
       setIsLoading(false);
     }
