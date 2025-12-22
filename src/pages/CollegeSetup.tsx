@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { createCollege, createUser, getCollegeByCode } from '@/db/api';
+import { storageService } from '@/services/storage';
 import { toast } from 'sonner';
 import { GraduationCap, Copy, Check, RefreshCw } from 'lucide-react';
+import type { College, User } from '@/types';
 
 export default function CollegeSetup() {
   const [collegeName, setCollegeName] = useState('');
@@ -29,7 +30,7 @@ export default function CollegeSetup() {
     toast.success('College code generated!');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
@@ -42,50 +43,49 @@ export default function CollegeSetup() {
       }
 
       // Check if code already exists
-      const existingCollege = await getCollegeByCode(collegeCode.trim().toUpperCase());
+      const finalCode = collegeCode.trim().toUpperCase();
+      const existingCollege = storageService.getCollegeByCode(finalCode);
       if (existingCollege) {
         toast.error('This college code is already taken. Please use a different code.');
         setIsLoading(false);
         return;
       }
 
-      const finalCode = collegeCode.trim().toUpperCase();
+      // Check if email already exists
+      const existingUser = storageService.getUserByEmail(adminEmail);
+      if (existingUser) {
+        toast.error('This email is already registered.');
+        setIsLoading(false);
+        return;
+      }
 
       // Create college
-      const college = await createCollege({
+      const college: College = {
+        id: crypto.randomUUID(),
         name: collegeName,
         code: finalCode,
         adminPassword,
-      });
+        createdAt: new Date().toISOString(),
+      };
+      storageService.addCollege(college);
 
       // Create admin user
-      await createUser({
+      const adminUser: User = {
+        id: crypto.randomUUID(),
         email: adminEmail,
         password: adminPassword,
         name: adminName,
         role: 'admin',
         collegeId: college.id,
-      });
+        createdAt: new Date().toISOString(),
+      };
+      storageService.addUser(adminUser);
 
       setGeneratedCode(finalCode);
       toast.success('College setup successful!');
     } catch (error: any) {
       console.error('College setup error:', error);
-      
-      // Show detailed error message
-      let errorMessage = 'Failed to setup college';
-      if (error?.message) {
-        errorMessage = error.message;
-      } else if (error?.error_description) {
-        errorMessage = error.error_description;
-      } else if (typeof error === 'string') {
-        errorMessage = error;
-      }
-      
-      toast.error(errorMessage, {
-        duration: 5000,
-        description: 'Please check the console for more details'
-      });
+      toast.error('Failed to setup college. Please try again.');
     } finally {
       setIsLoading(false);
     }

@@ -5,8 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { getCollegeByCode, getCoursesByCollege, getUserByEmail, createUser } from '@/db/api';
-import type { Course } from '@/types';
+import { storageService } from '@/services/storage';
+import type { Course, User } from '@/types';
 import { toast } from 'sonner';
 import { GraduationCap } from 'lucide-react';
 
@@ -23,20 +23,14 @@ export default function Register() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const loadCourses = async () => {
+    const loadCourses = () => {
       if (collegeCode.length >= 3) {
-        try {
-          const college = await getCollegeByCode(collegeCode);
-          if (college) {
-            setCollegeId(college.id);
-            const collegeCourses = await getCoursesByCollege(college.id);
-            setCourses(collegeCourses);
-          } else {
-            setCollegeId('');
-            setCourses([]);
-          }
-        } catch (error) {
-          console.error('Failed to load courses:', error);
+        const college = storageService.getCollegeByCode(collegeCode);
+        if (college) {
+          setCollegeId(college.id);
+          const collegeCourses = storageService.getCoursesByCollege(college.id);
+          setCourses(collegeCourses);
+        } else {
           setCollegeId('');
           setCourses([]);
         }
@@ -48,19 +42,19 @@ export default function Register() {
     loadCourses();
   }, [collegeCode]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
 
     try {
-      const college = await getCollegeByCode(collegeCode);
+      const college = storageService.getCollegeByCode(collegeCode);
       if (!college) {
         toast.error('Invalid college code');
         setIsLoading(false);
         return;
       }
 
-      const existingUser = await getUserByEmail(email);
+      const existingUser = storageService.getUserByEmail(email);
       if (existingUser) {
         toast.error('Email already registered');
         setIsLoading(false);
@@ -73,7 +67,8 @@ export default function Register() {
         return;
       }
 
-      await createUser({
+      const newUser: User = {
+        id: crypto.randomUUID(),
         email,
         password,
         name,
@@ -81,27 +76,15 @@ export default function Register() {
         collegeId: college.id,
         course,
         year,
-      });
+        createdAt: new Date().toISOString(),
+      };
+      storageService.addUser(newUser);
 
       toast.success('Registration successful! You can now login.');
       navigate('/login');
     } catch (error: any) {
       console.error('Registration error:', error);
-      
-      // Show detailed error message
-      let errorMessage = 'Registration failed';
-      if (error?.message) {
-        errorMessage = error.message;
-      } else if (error?.error_description) {
-        errorMessage = error.error_description;
-      } else if (typeof error === 'string') {
-        errorMessage = error;
-      }
-      
-      toast.error(errorMessage, {
-        duration: 5000,
-        description: 'Please check the console for more details'
-      });
+      toast.error('Registration failed. Please try again.');
     } finally {
       setIsLoading(false);
     }
