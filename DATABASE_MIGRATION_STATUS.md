@@ -4,7 +4,9 @@
 
 ### 1. Database Schema
 - **Supabase Project**: Initialized and running at `https://snbjebpkgdycknrsnccz.supabase.co`
-- **Migration Applied**: `create_campus_connect_schema` - All tables created successfully
+- **Migration Applied**: 
+  - `create_campus_connect_schema` - All tables created successfully
+  - `add_user_insert_policy` - Fixed user registration issue (added INSERT policy)
 
 ### 2. Tables Created
 - ✅ `colleges` - College information with unique codes
