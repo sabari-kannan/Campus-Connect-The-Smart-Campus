@@ -5,14 +5,15 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { storageService } from '@/services/storage';
-import type { User, Course } from '@/types';
+import { getCollegeByCode, getCoursesByCollege, getUserByEmail, createUser } from '@/db/api';
+import type { Course } from '@/types';
 import { toast } from 'sonner';
 import { GraduationCap } from 'lucide-react';
 
 export default function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [collegeCode, setCollegeCode] = useState('');
   const [course, setCourse] = useState('');
   const [year, setYear] = useState('');
@@ -22,20 +23,29 @@ export default function Register() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (collegeCode.length >= 3) {
-      const college = storageService.getCollegeByCode(collegeCode);
-      if (college) {
-        setCollegeId(college.id);
-        const collegeCourses = storageService.getCoursesByCollege(college.id);
-        setCourses(collegeCourses);
+    const loadCourses = async () => {
+      if (collegeCode.length >= 3) {
+        try {
+          const college = await getCollegeByCode(collegeCode);
+          if (college) {
+            setCollegeId(college.id);
+            const collegeCourses = await getCoursesByCollege(college.id);
+            setCourses(collegeCourses);
+          } else {
+            setCollegeId('');
+            setCourses([]);
+          }
+        } catch (error) {
+          console.error('Failed to load courses:', error);
+          setCollegeId('');
+          setCourses([]);
+        }
       } else {
         setCollegeId('');
         setCourses([]);
       }
-    } else {
-      setCollegeId('');
-      setCourses([]);
-    }
+    };
+    loadCourses();
   }, [collegeCode]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -43,36 +53,40 @@ export default function Register() {
     setIsLoading(true);
 
     try {
-      const college = storageService.getCollegeByCode(collegeCode);
+      const college = await getCollegeByCode(collegeCode);
       if (!college) {
         toast.error('Invalid college code');
         setIsLoading(false);
         return;
       }
 
-      const existingUser = storageService.getUserByEmail(email);
+      const existingUser = await getUserByEmail(email);
       if (existingUser) {
         toast.error('Email already registered');
         setIsLoading(false);
         return;
       }
 
-      const newUser: User = {
-        id: `user_${Date.now()}`,
+      if (!password || password.length < 6) {
+        toast.error('Password must be at least 6 characters');
+        setIsLoading(false);
+        return;
+      }
+
+      await createUser({
         email,
-        password: 'student123',
+        password,
         name,
         role: 'student',
         collegeId: college.id,
         course,
         year,
-        createdAt: new Date().toISOString(),
-      };
+      });
 
-      storageService.addUser(newUser);
-      toast.success('Registration successful! You can now login with password: student123');
+      toast.success('Registration successful! You can now login.');
       navigate('/login');
     } catch (error) {
+      console.error('Registration error:', error);
       toast.error('Registration failed');
     } finally {
       setIsLoading(false);
@@ -122,6 +136,18 @@ export default function Register() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="Enter your password (min 6 characters)"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                minLength={6}
               />
             </div>
             <div className="space-y-2">

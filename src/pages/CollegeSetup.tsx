@@ -4,8 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { storageService } from '@/services/storage';
-import type { College, User } from '@/types';
+import { createCollege, createUser, getCollegeByCode } from '@/db/api';
 import { toast } from 'sonner';
 import { GraduationCap, Copy, Check, RefreshCw } from 'lucide-react';
 
@@ -43,40 +42,35 @@ export default function CollegeSetup() {
       }
 
       // Check if code already exists
-      const existingCollege = storageService.getCollegeByCode(collegeCode.trim().toUpperCase());
+      const existingCollege = await getCollegeByCode(collegeCode.trim().toUpperCase());
       if (existingCollege) {
         toast.error('This college code is already taken. Please use a different code.');
         setIsLoading(false);
         return;
       }
 
-      const collegeId = `college_${Date.now()}`;
       const finalCode = collegeCode.trim().toUpperCase();
 
-      const college: College = {
-        id: collegeId,
+      // Create college
+      const college = await createCollege({
         name: collegeName,
         code: finalCode,
         adminPassword,
-        createdAt: new Date().toISOString(),
-      };
+      });
 
-      const adminUser: User = {
-        id: `user_${Date.now()}`,
+      // Create admin user
+      await createUser({
         email: adminEmail,
         password: adminPassword,
         name: adminName,
         role: 'admin',
-        collegeId,
-        createdAt: new Date().toISOString(),
-      };
-
-      storageService.addCollege(college);
-      storageService.addUser(adminUser);
+        collegeId: college.id,
+      });
 
       setGeneratedCode(finalCode);
       toast.success('College setup successful!');
     } catch (error) {
+      console.error('College setup error:', error);
       toast.error('Failed to setup college');
     } finally {
       setIsLoading(false);

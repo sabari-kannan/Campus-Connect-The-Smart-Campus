@@ -31,7 +31,6 @@ export interface College {
 export interface Course {
   id: string;
   name: string;
-  code: string;
   collegeId: string;
   createdAt: string;
 }
@@ -49,13 +48,13 @@ export interface Announcement {
 export interface Resource {
   id: string;
   title: string;
-  description: string;
+  description?: string;
   fileUrl: string;
   fileName: string;
   fileSize: number;
-  courseId: string;
+  course: string;
   year: string;
-  category: 'material' | 'question-paper';
+  category: 'course_material' | 'past_paper';
   collegeId: string;
   uploadedBy: string;
   createdAt: string;
@@ -64,13 +63,11 @@ export interface Resource {
 export interface TimetableEntry {
   id: string;
   day: string;
-  period: string;
-  startTime?: string;
-  endTime?: string;
+  time: string;
   subject: string;
-  courseId: string;
+  course: string;
   year: string;
-  location: string;
+  location?: string;
   collegeId: string;
   createdAt: string;
 }
@@ -78,7 +75,7 @@ export interface TimetableEntry {
 export interface Submission {
   id: string;
   title: string;
-  description: string;
+  description?: string;
   fileUrl: string;
   fileName: string;
   fileSize: number;
@@ -90,17 +87,22 @@ export interface Submission {
 export interface LabGuidance {
   id: string;
   title: string;
-  description: string;
+  description?: string;
   fileUrl: string;
   fileName: string;
-  fileSize: number;
-  courseId: string;
-  year: string;
-  language: string;
+  course: string;
   labSession: string;
   collegeId: string;
   uploadedBy: string;
   createdAt: string;
+}
+
+export interface UserSettings {
+  userId: string;
+  emailNotifications: boolean;
+  announcementNotifications: boolean;
+  submissionNotifications: boolean;
+  updatedAt: string;
 }
 
 export interface QuizQuestion {
