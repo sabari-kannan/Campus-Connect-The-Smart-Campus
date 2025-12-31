@@ -1,0 +1,4 @@
+id,name,code,adminPassword,createdAt
+1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,Massachusetts Institute of Technology,MIT2024,Admin@MIT123,2024-01-15T08:00:00.000Z
+2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,Stanford University,STAN2024,Admin@Stan456,2024-01-20T09:30:00.000Z
+3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,Harvard University,HARV2024,Admin@Harv789,2024-02-01T10:00:00.000Z

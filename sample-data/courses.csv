@@ -1,0 +1,12 @@
+id,name,code,collegeId,createdAt
+cs101-mit,Computer Science,CS101,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:30:00.000Z
+ee201-mit,Electrical Engineering,EE201,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:31:00.000Z
+me301-mit,Mechanical Engineering,ME301,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:32:00.000Z
+math101-mit,Mathematics,MATH101,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:33:00.000Z
+phys201-mit,Physics,PHYS201,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:34:00.000Z
+ds101-stan,Data Science,DS101,2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,2024-01-20T10:00:00.000Z
+ai201-stan,Artificial Intelligence,AI201,2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,2024-01-20T10:01:00.000Z
+ml301-stan,Machine Learning,ML301,2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,2024-01-20T10:02:00.000Z
+ba101-harv,Business Administration,BA101,3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,2024-02-01T10:30:00.000Z
+econ201-harv,Economics,ECON201,3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,2024-02-01T10:31:00.000Z
+fin301-harv,Finance,FIN301,3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,2024-02-01T10:32:00.000Z

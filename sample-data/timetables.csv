@@ -1,0 +1,21 @@
+id,course,year,day,startTime,endTime,room,instructor,collegeId,createdAt
+tt-001,Computer Science,1,Monday,09:00,10:30,Room 101,Dr. Alan Turing,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-002,Computer Science,1,Monday,11:00,12:30,Lab 201,Prof. Grace Hopper,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-003,Computer Science,1,Wednesday,09:00,10:30,Room 101,Dr. Alan Turing,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-004,Computer Science,1,Wednesday,14:00,15:30,Room 305,Dr. John von Neumann,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-005,Computer Science,1,Friday,09:00,10:30,Room 101,Dr. Alan Turing,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-006,Electrical Engineering,2,Monday,10:00,11:30,Room 202,Prof. Nikola Tesla,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-007,Electrical Engineering,2,Tuesday,13:00,14:30,Lab 301,Dr. Thomas Edison,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-008,Electrical Engineering,2,Thursday,10:00,11:30,Room 202,Prof. Nikola Tesla,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-009,Electrical Engineering,2,Friday,14:00,15:30,Lab 301,Dr. Thomas Edison,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-010,Mechanical Engineering,4,Monday,08:00,09:30,Room 401,Prof. James Watt,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-011,Mechanical Engineering,4,Wednesday,08:00,09:30,Room 401,Prof. James Watt,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-012,Mechanical Engineering,4,Thursday,15:00,16:30,Lab 402,Dr. Rudolf Diesel,1a2b3c4d-5e6f-7g8h-9i0j-1k2l3m4n5o6p,2024-01-15T08:00:00.000Z
+tt-013,Data Science,1,Tuesday,09:00,10:30,Room 501,Prof. Andrew Ng,2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,2024-01-20T10:00:00.000Z
+tt-014,Data Science,1,Tuesday,11:00,12:30,Lab 502,Dr. Fei-Fei Li,2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,2024-01-20T10:00:00.000Z
+tt-015,Data Science,1,Thursday,09:00,10:30,Room 501,Prof. Andrew Ng,2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,2024-01-20T10:00:00.000Z
+tt-016,Data Science,1,Friday,13:00,14:30,Room 503,Dr. Yoshua Bengio,2b3c4d5e-6f7g-8h9i-0j1k-2l3m4n5o6p7q,2024-01-20T10:00:00.000Z
+tt-017,Business Administration,2,Monday,10:00,11:30,Hall A,Prof. Peter Drucker,3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,2024-02-01T10:00:00.000Z
+tt-018,Business Administration,2,Wednesday,10:00,11:30,Hall A,Prof. Peter Drucker,3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,2024-02-01T10:00:00.000Z
+tt-019,Business Administration,2,Thursday,14:00,15:30,Room 601,Dr. Michael Porter,3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,2024-02-01T10:00:00.000Z
+tt-020,Business Administration,2,Friday,10:00,11:30,Hall A,Prof. Peter Drucker,3c4d5e6f-7g8h-9i0j-1k2l-3m4n5o6p7q8r,2024-02-01T10:00:00.000Z
