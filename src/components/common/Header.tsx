@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { GraduationCap, User, LogOut, Moon, Sun, Menu } from 'lucide-react';
+import { User, LogOut, Moon, Sun, Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 export default function Header() {
@@ -63,9 +63,7 @@ export default function Header() {
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
-              <GraduationCap className="w-6 h-6 text-primary-foreground" />
-            </div>
+            <img src="/images/logo/logo-icon.svg" alt="CampusConnect Logo" className="w-10 h-10" />
             <span className="text-xl font-bold">CampusConnect</span>
           </Link>
 
