@@ -42,6 +42,7 @@
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.6.0",
     "eventsource-parser": "^3.0.6",
+    "express": "^5.2.1",
     "firebase": "^12.6.0",
     "input-otp": "^1.4.2",
     "ky": "^1.13.0",
@@ -84,5 +85,13 @@
     "typescript": "~5.9.3",
     "vite": "^5.1.4",
     "vite-plugin-svgr": "^4.5.0"
-  }
+  },
+  "description": "Miaoda Application Link URL     URL:https://medo.dev/projects/app-89lwt16m2gw1",
+  "main": "postcss.config.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
